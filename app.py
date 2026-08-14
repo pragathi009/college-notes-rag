@@ -16,7 +16,13 @@ st.caption("Upload your college notes and ask questions based only on the upload
 
 api_key = os.getenv("GOOGLE_API_KEY")
 if not api_key:
-    st.warning("GOOGLE_API_KEY is missing. Add it to your .env file.")
+    try:
+        api_key = st.secrets["GOOGLE_API_KEY"]
+    except KeyError:
+        api_key = None
+
+if not api_key:
+    st.warning("GOOGLE_API_KEY is missing. Add it in streamlit secrets.")
 
 uploaded_file = st.file_uploader("Upload your college notes (PDF)", type=["pdf"])
 
